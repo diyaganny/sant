@@ -3,338 +3,686 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Operation Secret Santa 🎅</title>
+
+<title>Santa's Secret Christmas Mission 🎅</title>
 
 <style>
-* {box-sizing:border-box}
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  min-height:100vh;
-  background:linear-gradient(135deg,#061b16,#103e30,#071b17);
-  color:#fff5dc;
-  font-family:Georgia,serif;
-  text-align:center;
-  padding:25px 15px;
+    margin: 0;
+    min-height: 100vh;
+    background: #071b16;
+    color: #fff8e7;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 0;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
 }
 
 .container {
-  max-width:650px;
-  margin:40px auto;
-  padding:35px 25px;
-  border:1px solid #d8b66c;
-  border-radius:22px;
-  background:#ffffff0d;
-  box-shadow:0 10px 50px #0008;
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: auto;
+    padding: 35px 20px 60px;
+    text-align: center;
 }
 
 h1 {
-  font-size:42px;
-  color:#f4d38a;
+    color: #e8c77b;
+    font-size: clamp(30px, 7vw, 46px);
 }
 
-h2 {color:#f4d38a}
+h2 {
+    color: #e8c77b;
+}
 
 p {
-  font-family:Arial,sans-serif;
-  line-height:1.7;
+    line-height: 1.7;
+}
+
+.subtitle {
+    color: #d5dfd5;
+}
+
+.gold {
+    color: #e8c77b;
+}
+
+.card {
+    background: #102d24;
+    border: 1px solid #b99a55;
+    border-radius: 18px;
+    padding: 28px 22px;
+    margin-top: 25px;
+    box-shadow: 0 10px 35px #0006;
 }
 
 button {
-  background:linear-gradient(135deg,#f6d88e,#c99b45);
-  border:none;
-  border-radius:30px;
-  padding:15px 25px;
-  margin:12px 5px;
-  font-weight:bold;
-  cursor:pointer;
-  color:#17241b;
-  font-size:14px;
+    background: #c69b48;
+    color: #102018;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: .2s;
 }
 
-button:hover {transform:scale(1.04)}
+button:hover {
+    background: #f0d18b;
+    transform: translateY(-2px);
+}
 
-input,textarea {
-  width:100%;
-  padding:14px;
-  margin:8px 0 15px;
-  border-radius:10px;
-  border:1px solid #d8b66c;
-  background:#09251e;
-  color:white;
-  font-size:15px;
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0 17px;
+    border-radius: 8px;
+    border: 1px solid #b99a55;
+    background: #fdf9ef;
+    color: #17231d;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
 }
 
 label {
-  display:block;
-  text-align:left;
-  font-family:Arial,sans-serif;
-  font-size:14px;
+    display: block;
+    text-align: left;
+    color: #e8c77b;
+    margin-top: 12px;
 }
 
-.hidden {display:none}
-
-.snow {
-  position:fixed;
-  top:-10px;
-  color:white;
-  animation:fall linear infinite;
-  pointer-events:none;
+.hidden {
+    display: none !important;
 }
 
-@keyframes fall {
-  to {transform:translateY(110vh)}
+.progress {
+    height: 8px;
+    background: #29483b;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
 }
 
-#feedback {
-  color:#f4d38a;
-  min-height:25px;
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #d5ae61;
+    transition: width .5s;
 }
+
+.feedback {
+    min-height: 28px;
+    margin-top: 12px;
+    color: #f0d18b;
+}
+
+.hint {
+    color: #c6d5c9;
+    font-size: 14px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #526b5e;
+    margin: 25px 0;
+}
+
+footer {
+    margin-top: 40px;
+    color: #9eb5a5;
+    font-size: 13px;
+}
+
 </style>
 </head>
 
 <body>
 
-<div id="snow"></div>
+<div class="container">
 
-<div class="container" id="welcome">
+<h1>🎄 Santa's Secret Mission 🎄</h1>
 
-<h1>🎅 OPERATION<br>SECRET SANTA</h1>
-
-<p>🔒 NORTH POLE CONFIDENTIAL</p>
-
-<h2>Hello, Mr. Husband!</h2>
-
-<p>
-Santa has received intelligence that you have
-some secret Christmas wishes.
+<p class="subtitle">
+A very special Christmas mission awaits you.<br>
+But first, you must prove yourself worthy of Santa's gift vault.
 </p>
 
-<p>
-Unfortunately, the Christmas Wish Vault is locked.
-You must complete three challenges before
-you can access it.
+
+<!-- WELCOME SCREEN -->
+
+<div class="card" id="welcome">
+
+<h2>🎅 Ho Ho Ho!</h2>
+
+<p>Dear Christmas Superstar,</p>
+
+<p class="subtitle">
+Santa has received a mysterious request.
+But before your Christmas wishes can be accepted,
+you must complete five secret challenges.
 </p>
 
-<h2>Are you ready for your mission?</h2>
+<p class="gold">
+Only the cleverest can unlock the Christmas vault.
+</p>
 
-<button onclick="startGame()">ACCEPT THE MISSION 🎄</button>
+<button onclick="startMission()">
+ACCEPT THE MISSION 🎁
+</button>
 
 </div>
 
 
-<div class="container hidden" id="game">
+<!-- PUZZLE SCREEN -->
 
-<h2 id="level"></h2>
+<div class="card hidden" id="puzzleBox">
 
-<p id="question"></p>
+<p class="gold" id="puzzleNumber">
+MISSION 1 OF 5
+</p>
 
-<div id="answers"></div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
 
-<p id="feedback"></p>
+<h2 id="puzzleTitle"></h2>
+
+<p id="puzzleQuestion" class="subtitle"></p>
+
+<input
+    type="text"
+    id="answer"
+    placeholder="Enter your answer..."
+    autocomplete="off"
+>
+
+<button onclick="checkAnswer()">
+SUBMIT ANSWER
+</button>
+
+<div class="feedback" id="feedback"></div>
+
+<button
+    onclick="showHint()"
+    style="background:#29483b;color:white;font-size:13px;"
+>
+NEED A HINT?
+</button>
+
+<p class="hint" id="hintText"></p>
 
 </div>
 
 
-<div class="container hidden" id="vault">
+<!-- WISHLIST SCREEN -->
 
-<h1>🎁 VAULT UNLOCKED!</h1>
+<div class="card hidden" id="wishlist">
 
-<h2>Welcome to Santa's Wishlist</h2>
+<h2>🎁 Welcome to Santa's Secret Vault!</h2>
 
-<p>
-Congratulations! You've successfully passed
-the North Pole security test.
+<p class="subtitle">
+You did it! You have successfully completed all five challenges.
+Now Santa wants to know what's on your mind.
 </p>
 
-<p>
-Now tell Santa what you REALLY want this Christmas.
-Dream big. No judgement! ❤️
+<hr class="divider">
+
+<form id="wishlistForm">
+
+<label>🎅 Your Name</label>
+
+<input
+    type="text"
+    id="name"
+    placeholder="Your name"
+    required
+>
+
+<label>🎁 Your Top 3 Christmas Wishes</label>
+
+<textarea
+    id="top_wishes"
+    placeholder="Tell Santa your top three wishes..."
+    required
+></textarea>
+
+<label>💎 Your Dream Gift</label>
+
+<textarea
+    id="big_dream"
+    placeholder="Something you've always wanted..."
+></textarea>
+
+<label>❤️ Your Dream Experience With Your Wife</label>
+
+<textarea
+    id="experience"
+    placeholder="A trip, date, adventure or anything special..."
+></textarea>
+
+<label>✈️ Your Dream Travel Destination</label>
+
+<input
+    type="text"
+    id="destination"
+    placeholder="Where would you love to go?"
+>
+
+<label>🤫 One Secret Wish</label>
+
+<textarea
+    id="secret_wish"
+    placeholder="Something Santa doesn't know yet..."
+></textarea>
+
+<label>😂 Your Craziest Christmas Wish</label>
+
+<textarea
+    id="wild_wish"
+    placeholder="No limits. Santa can handle it!"
+></textarea>
+
+<hr class="divider">
+
+<p class="gold">
+Your answers will be sent directly to Santa's inbox!
 </p>
 
-<form id="wishForm">
-
-<label>Your name</label>
-<input name="name" required placeholder="Mr. Husband">
-
-<label>🎁 Your top 3 Christmas wishes</label>
-<textarea name="top_wishes" required rows="3"></textarea>
-
-<label>💎 Something expensive you've secretly wanted</label>
-<input name="expensive_dream">
-
-<label>❤️ An experience you'd love to have with your wife</label>
-<input name="experience">
-
-<label>✈️ Your dream travel destination</label>
-<input name="destination">
-
-<label>🤫 Something you've always wanted but never asked for</label>
-<input name="secret_wish">
-
-<label>😂 Your most ridiculous Christmas wish</label>
-<input name="crazy_wish">
-
-<button type="submit">SEND MY WISHES TO SANTA ✉️</button>
+<button type="submit" id="submitButton">
+🎅 SEND MY WISHES TO SANTA
+</button>
 
 </form>
 
+<p id="emailMessage" class="subtitle hidden"></p>
+
 </div>
 
 
-<div class="container hidden" id="success">
-
-<h1>🎄 MISSION COMPLETE!</h1>
-
-<h2>Your wishes have been submitted!</h2>
-
-<p>
-Santa's elves have received your Christmas mission.
-Your wishes are now under confidential review.
-</p>
-
-<h1>❤️ MERRY CHRISTMAS ❤️</h1>
+<footer>
+Made with ❤️ by your very own Mrs. Claus.
+<br>
+North Pole Secret Operations · Christmas 2026
+</footer>
 
 </div>
 
 
 <script>
 
-// SNOW ANIMATION
+// ====================================
+// CHRISTMAS SNOW ANIMATION
+// ====================================
 
-for(let i=0;i<35;i++){
- let snow=document.createElement("div");
- snow.className="snow";
- snow.innerHTML="❄";
- snow.style.left=Math.random()*100+"%";
- snow.style.animationDuration=(5+Math.random()*10)+"s";
- snow.style.fontSize=(10+Math.random()*15)+"px";
- document.body.appendChild(snow);
+for (let i = 0; i < 35; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random();
+    snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+
+    document.body.appendChild(snow);
 }
 
 
-// PUZZLES
+// ====================================
+// PUZZLE DATA
+// ====================================
 
-const puzzles=[
+const puzzles = [
 
 {
- title:"LEVEL 1 — THE CHRISTMAS RIDDLE 🎄",
- question:"I have hands but cannot clap. I have a face but cannot smile. What am I?",
- answers:["A clock","A snowman","Santa"],
- correct:0
+    title: "🔐 The Forgotten Message",
+
+    question: `
+    Santa's first message is encrypted.
+
+    KHOOR
+
+    Every letter has been shifted forward by 3 positions
+    in the alphabet.
+
+    Decode the original word.
+    `,
+
+    answer: "HELLO",
+
+    hint: "To reverse the encryption, move each letter 3 positions backwards."
 },
 
 {
- title:"LEVEL 2 — THE REINDEER TEST 🦌",
- question:"Santa has 8 reindeer. Rudolph joins the team. How many reindeer are there?",
- answers:["8","9","10"],
- correct:1
+    title: "🧠 The Missing Number",
+
+    question: `
+    Find the missing number in this sequence:
+
+    3, 8, 15, 24, 35, ?
+
+    Look carefully. The difference between numbers
+    follows a pattern.
+    `,
+
+    answer: "48",
+
+    hint: "The differences are 5, 7, 9, 11... What comes next?"
 },
 
 {
- title:"LEVEL 3 — THE FINAL CODE 🔐",
- question:"Unscramble this Christmas word: T F I G",
- answers:["GIFT","FIGHT","GIFTED"],
- correct:0
+    title: "🕵️ The Christmas Family Mystery",
+
+    question: `
+    Two fathers and two sons go Christmas shopping.
+
+    They buy exactly THREE gift boxes.
+
+    Each person receives one gift box.
+
+    How is this possible?
+    `,
+
+    answer: "3",
+
+    hint: "Think about family generations. One person can be both a father and a son."
+},
+
+{
+    title: "🎭 The Word Trap",
+
+    question: `
+    Which English word becomes shorter
+    when you add two letters to it?
+
+    Think literally!
+    `,
+
+    answer: "SHORTER",
+
+    hint: "Start with the word SHORT. What happens when you add ER?"
+},
+
+{
+    title: "🎅 The North Pole Secret Code",
+
+    question: `
+    Santa's final password is encrypted:
+
+    OPSUIQPMF
+
+    Every letter has been shifted forward by ONE position.
+
+    Reverse the code to discover the final password.
+    `,
+
+    answer: "NORTHPOLE",
+
+    hint: "Move every letter one position backwards in the alphabet."
 }
 
 ];
 
-let current=0;
+
+// ====================================
+// GAME VARIABLES
+// ====================================
+
+let currentPuzzle = 0;
+let attempts = 0;
 
 
-function startGame(){
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- showPuzzle();
-}
+// ====================================
+// START MISSION
+// ====================================
 
+function startMission() {
 
-function showPuzzle(){
+    document.getElementById("welcome").classList.add("hidden");
 
- let p=puzzles[current];
+    document.getElementById("puzzleBox").classList.remove("hidden");
 
- document.getElementById("level").innerText=p.title;
- document.getElementById("question").innerText=p.question;
-
- document.getElementById("feedback").innerText="";
-
- let area=document.getElementById("answers");
- area.innerHTML="";
-
- p.answers.forEach((answer,index)=>{
-
-  let button=document.createElement("button");
-  button.innerText=answer;
-
-  button.onclick=()=>checkAnswer(index);
-
-  area.appendChild(button);
-
- });
-
-}
-
-
-function checkAnswer(index){
-
- if(index===puzzles[current].correct){
-
-  document.getElementById("feedback").innerText=
-  "Correct! Santa is impressed! 🎅";
-
-  setTimeout(()=>{
-
-   current++;
-
-   if(current<puzzles.length){
     showPuzzle();
-   }else{
-    document.getElementById("game").classList.add("hidden");
-    document.getElementById("vault").classList.remove("hidden");
-   }
-
-  },1000);
-
- }else{
-
-  document.getElementById("feedback").innerText=
-  "Oops! Wrong answer. Try again! 😉";
-
- }
 
 }
 
 
-// WISHLIST SUBMISSION
+// ====================================
+// DISPLAY PUZZLE
+// ====================================
 
-document.getElementById("wishForm").addEventListener("submit",function(e){
+function showPuzzle() {
 
- e.preventDefault();
+    const puzzle = puzzles[currentPuzzle];
 
- const data=new FormData(this);
+    document.getElementById("puzzleNumber").innerText =
+        "MISSION " + (currentPuzzle + 1) + " OF 5";
 
- const email="YOUR_EMAIL_HERE@example.com";
+    document.getElementById("progressBar").style.width =
+        (currentPuzzle / puzzles.length * 100) + "%";
 
- let body="CHRISTMAS WISHLIST\n\n";
+    document.getElementById("puzzleTitle").innerText =
+        puzzle.title;
 
- for(let [key,value] of data.entries()){
-  body+=key.toUpperCase()+": "+value+"\n\n";
- }
+    document.getElementById("puzzleQuestion").innerText =
+        puzzle.question;
 
- let subject=encodeURIComponent("Secret Santa Wishlist 🎅");
- body=encodeURIComponent(body);
+    document.getElementById("answer").value = "";
 
- if(email.includes("YOUR_EMAIL_HERE")){
-  alert("Santa's email address has not been configured yet!");
-  return;
- }
+    document.getElementById("feedback").innerText = "";
 
- window.location.href=
- "mailto:"+email+"?subject="+subject+"&body="+body;
+    document.getElementById("hintText").innerText = "";
 
- document.getElementById("vault").classList.add("hidden");
- document.getElementById("success").classList.remove("hidden");
+    attempts = 0;
+
+}
+
+
+// ====================================
+// CHECK ANSWER
+// ====================================
+
+function checkAnswer() {
+
+    const enteredAnswer = document
+        .getElementById("answer")
+        .value
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
+
+    const correctAnswer = puzzles[currentPuzzle].answer;
+
+    const feedback = document.getElementById("feedback");
+
+    if (!enteredAnswer) {
+
+        feedback.innerText = "Come on! Give it a try! 🎅";
+
+        return;
+
+    }
+
+    attempts++;
+
+    if (enteredAnswer === correctAnswer) {
+
+        feedback.innerText = "✨ Brilliant! You cracked it!";
+
+        document.getElementById("progressBar").style.width =
+            ((currentPuzzle + 1) / puzzles.length * 100) + "%";
+
+        setTimeout(function() {
+
+            currentPuzzle++;
+
+            if (currentPuzzle < puzzles.length) {
+
+                showPuzzle();
+
+            } else {
+
+                unlockVault();
+
+            }
+
+        }, 1200);
+
+    } else {
+
+        feedback.innerText =
+            "❌ Not quite! Try again. Santa believes in you!";
+
+        document.getElementById("answer").value = "";
+
+    }
+
+}
+
+
+// ====================================
+// SHOW HINT
+// ====================================
+
+function showHint() {
+
+    document.getElementById("hintText").innerText =
+        "💡 Hint: " + puzzles[currentPuzzle].hint;
+
+}
+
+
+// ====================================
+// UNLOCK WISHLIST VAULT
+// ====================================
+
+function unlockVault() {
+
+    document.getElementById("puzzleBox").classList.add("hidden");
+
+    document.getElementById("wishlist").classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// ====================================
+// SEND WISHLIST THROUGH EMAIL
+// ====================================
+
+document.getElementById("wishlistForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const topWishes = document.getElementById("top_wishes").value.trim();
+
+    const bigDream = document.getElementById("big_dream").value.trim();
+
+    const experience = document.getElementById("experience").value.trim();
+
+    const destination = document.getElementById("destination").value.trim();
+
+    const secretWish = document.getElementById("secret_wish").value.trim();
+
+    const wildWish = document.getElementById("wild_wish").value.trim();
+
+
+    const subject = "Santa's Secret Wishlist - " + name;
+
+    const body = `
+🎄 SANTA'S SECRET CHRISTMAS WISHLIST 🎄
+
+🎅 Name:
+${name}
+
+🎁 TOP 3 CHRISTMAS WISHES:
+${topWishes}
+
+💎 DREAM GIFT:
+${bigDream || "Not provided"}
+
+❤️ DREAM EXPERIENCE WITH WIFE:
+${experience || "Not provided"}
+
+✈️ DREAM TRAVEL DESTINATION:
+${destination || "Not provided"}
+
+🤫 SECRET WISH:
+${secretWish || "Not provided"}
+
+😂 CRAZY CHRISTMAS WISH:
+${wildWish || "Not provided"}
+
+--------------------------------
+
+🎄 Successfully completed all five Christmas puzzles!
+
+Merry Christmas! ❤️
+    `;
+
+    const email = "diyaganny3002@gmail.com";
+
+    const mailtoLink =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    document.getElementById("emailMessage").classList.remove("hidden");
+
+    document.getElementById("emailMessage").innerText =
+        "🎅 Opening your email app! Please press SEND to deliver your wishes to Santa.";
+
+    window.location.href = mailtoLink;
+
+});
+
+
+// ====================================
+// ENTER KEY SUPPORT
+// ====================================
+
+document.getElementById("answer").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        checkAnswer();
+
+    }
 
 });
 
